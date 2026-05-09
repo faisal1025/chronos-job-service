@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
@@ -29,11 +30,12 @@ public class CustomUserDetailsService implements UserDetailsService {
     @Autowired
     private ObjectMapper objectMapper; // reuse Spring's configured ObjectMapper if available
 
-    private String baseurl = "http://localhost:8080/api/v1/";
+    @Value("${user.api.root:http://localhost:8081}")
+    private String baseurl;
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        UserEntity user = webClient.get().uri(baseurl + "/api/users/{email}", username)
+        UserEntity user = webClient.post().uri(baseurl + "/api/users/by-email").bodyValue(username)
                 .retrieve()
                 .bodyToMono(UserEntity.class)
                 .blockOptional()
