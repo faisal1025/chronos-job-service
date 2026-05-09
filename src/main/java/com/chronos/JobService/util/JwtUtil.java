@@ -17,7 +17,7 @@ public class JwtUtil {
     private final Key key;
     private final long expirationMs;
 
-    public JwtUtil(@Value("${jwt.secret:secret-secret-secret-secret}") String secret, @Value("${jwt.expiration-ms:3600000}") long expirationMs) {
+    public JwtUtil(@Value("${jwt.secret:822f8dfd3ab62a0092c4cfb3944e62c0f614ad041d07f0a6c3a3a2a5f9e58716}") String secret, @Value("${jwt.expiration-ms:3600000}") long expirationMs) {
         byte[] keyBytes = secret.getBytes();
         this.key = Keys.hmacShaKeyFor(keyBytes);
         this.expirationMs = expirationMs;
